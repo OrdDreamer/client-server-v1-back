@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
 
@@ -6,6 +7,15 @@ app = FastAPI(
     title="Client-Server API",
     description="Простий API на FastAPI",
     version="1.0.0",
+)
+
+# Універсальні CORS — дозволені будь-які джерела, методи та заголовки
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # Демо-сховище в пам'яті
